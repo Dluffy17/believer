@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fih mek u believe &#128514</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(ellipse at center, #0a0a2e 0%, #16213e 35%, #0f3460 100%);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .garden {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.2), transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(255, 219, 88, 0.1), transparent 50%);
+        }
+
+        .flower-container {
+            position: absolute;
+            transform-origin: bottom center;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        .stem {
+            width: 4px;
+            height: 0;
+            background: linear-gradient(to top, #2d5016, #4a7c59, #6b8e23);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            animation: grow-stem 3s ease-out forwards;
+            box-shadow: 0 0 10px rgba(107, 142, 35, 0.3);
+        }
+
+        .bloom {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            animation: bloom 2s ease-out 3s forwards;
+            transform-origin: center bottom;
+        }
+
+        .petal {
+            position: absolute;
+            width: 25px;
+            height: 35px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab, #ffa7c4, #ff6b9d);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 15px rgba(255, 107, 157, 0.6),
+                        inset 0 0 10px rgba(255, 255, 255, 0.3);
+            transform-origin: center bottom;
+            opacity: 0;
+            animation: petal-appear 1.5s ease-out forwards;
+        }
+
+        .petal:nth-child(1) { 
+            transform: rotate(0deg) translateY(-15px); 
+            animation-delay: 3.2s;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+        }
+        .petal:nth-child(2) { 
+            transform: rotate(72deg) translateY(-15px); 
+            animation-delay: 3.4s;
+            background: linear-gradient(135deg, #ff8fab, #ffa7c4);
+        }
+        .petal:nth-child(3) { 
+            transform: rotate(144deg) translateY(-15px); 
+            animation-delay: 3.6s;
+            background: linear-gradient(135deg, #ffa7c4, #ff6b9d);
+        }
+        .petal:nth-child(4) { 
+            transform: rotate(216deg) translateY(-15px); 
+            animation-delay: 3.8s;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+        }
+        .petal:nth-child(5) { 
+            transform: rotate(288deg) translateY(-15px); 
+            animation-delay: 4s;
+            background: linear-gradient(135deg, #ff8fab, #ffa7c4);
+        }
+
+        .center {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle, #ffd700, #ffed4e, #fff700);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                        0 0 40px rgba(255, 215, 0, 0.4);
+            animation: center-glow 2s ease-in-out infinite alternate;
+            opacity: 0;
+            animation-delay: 4.2s;
+            animation-fill-mode: forwards;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 12px;
+            background: linear-gradient(135deg, #228b22, #32cd32, #90ee90);
+            border-radius: 0 100% 0 100%;
+            bottom: 40%;
+            opacity: 0;
+            animation: leaf-appear 1s ease-out 2.5s forwards;
+            box-shadow: 0 0 8px rgba(50, 205, 50, 0.4);
+        }
+
+        .leaf.left {
+            left: -12px;
+            transform: rotate(-45deg);
+        }
+
+        .leaf.right {
+            right: -12px;
+            transform: rotate(45deg) scaleX(-1);
+        }
+
+        @keyframes grow-stem {
+            0% { height: 0; }
+            100% { height: 120px; }
+        }
+
+        @keyframes bloom {
+            0% { transform: translateX(-50%) scale(0) rotate(0deg); }
+            50% { transform: translateX(-50%) scale(1.2) rotate(5deg); }
+            100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+        }
+
+        @keyframes petal-appear {
+            0% { 
+                opacity: 0; 
+                transform: rotate(var(--rotation)) translateY(-5px) scale(0.5); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: rotate(var(--rotation)) translateY(-15px) scale(1); 
+            }
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(0deg) translateX(0); }
+            25% { transform: rotate(8deg) translateX(5px); }
+            50% { transform: rotate(0deg) translateX(0); }
+            75% { transform: rotate(-8deg) translateX(-5px); }
+            100% { transform: rotate(0deg) translateX(0); }
+        }
+
+        @keyframes center-glow {
+            0% { 
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                           0 0 40px rgba(255, 215, 0, 0.4);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% { 
+                box-shadow: 0 0 30px rgba(255, 215, 0, 1),
+                           0 0 60px rgba(255, 215, 0, 0.6),
+                           0 0 90px rgba(255, 215, 0, 0.3);
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        @keyframes leaf-appear {
+            0% { opacity: 0; transform: scale(0) rotate(var(--leaf-rotation)); }
+            100% { opacity: 0.9; transform: scale(1) rotate(var(--leaf-rotation)); }
+        }
+
+        .firefly {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, #ffffff, #e6f3ff);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffffff, 0 0 20px #87ceeb;
+            animation: float 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) translateX(0) scale(1); 
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            50% { 
+                transform: translateY(-100px) translateX(50px) scale(1.5); 
+            }
+        }
+
+        .title {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: title-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes title-glow {
+            0% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 107, 157, 0.3); }
+        }
+    </style>
+</head>
+<body>
+    <div class="garden">
+        <div class="title">Wah bouquet a flowers fih u</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const garden = document.querySelector('.garden');
+            const numFlowers = 15;
+            const flowerColors = [
+                ['#ff6b9d', '#ff8fab', '#ffa7c4'],
+                ['#c44569', '#f8b500', '#feca57'],
+                ['#48dbfb', '#0abde3', '#006ba6'],
+                ['#f368e0', '#ff9ff3', '#f368e0'],
+                ['#54a0ff', '#2e86de', '#5f27cd'],
+                ['#ff9ff3', '#f368e0', '#ff9ff3'],
+                ['#00d2d3', '#01a3a4', '#00b894']
+            ];
+
+            // Create fireflies
+            for (let i = 0; i < 20; i++) {
+                createFirefly();
+            }
+
+            // Create flowers
+            for (let i = 0; i < numFlowers; i++) {
+                setTimeout(() => createFlower(i), i * 400);
+            }
+
+            function createFlower(index) {
+                const container = document.createElement('div');
+                container.className = 'flower-container';
+                
+                // Random positioning with better distribution
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 300;
+                const x = Math.cos(angle) * distance + window.innerWidth / 2;
+                const y = window.innerHeight - 100 - Math.random() * 150;
+                
+                container.style.left = `${x}px`;
+                container.style.bottom = `${Math.random() * 50}px`;
+                
+                // Randomize sway animation
+                const swayDuration = 3 + Math.random() * 3;
+                const swayDelay = Math.random() * 0.5;
+                container.style.animationDuration = `${swayDuration}s`;
+                container.style.animationDelay = `${swayDelay}s`;
+
+                // Create stem
+                const stem = document.createElement('div');
+                stem.className = 'stem';
+                const stemHeight = 80 + Math.random() * 60;
+                stem.style.animationDelay = `${index * 0.1}s`;
+                stem.style.setProperty('--stem-height', `${stemHeight}px`);
+                
+                // Update grow-stem animation dynamically
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes grow-stem-${index} {
+                        0% { height: 0; }
+                        100% { height: ${stemHeight}px; }
+                    }
+                `;
+                document.head.appendChild(style);
+                stem.style.animation = `grow-stem-${index} 3s ease-out forwards`;
+
+                // Create leaves
+                const leafLeft = document.createElement('div');
+                leafLeft.className = 'leaf left';
+                leafLeft.style.setProperty('--leaf-rotation', '-45deg');
+                
+                const leafRight = document.createElement('div');
+                leafRight.className = 'leaf right';
+                leafRight.style.setProperty('--leaf-rotation', '45deg');
+
+                // Create bloom
+                const bloom = document.createElement('div');
+                bloom.className = 'bloom';
+                
+                // Random color scheme
+                const colorScheme = flowerColors[Math.floor(Math.random() * flowerColors.length)];
+                
+                // Create petals with color variations
+                for (let j = 0; j < 5; j++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.setProperty('--rotation', `${j * 72}deg`);
+                    petal.style.animationDelay = `${3 + index * 0.1 + j * 0.2}s`;
+                    
+                    // Apply color gradient
+                    const gradient = `linear-gradient(135deg, ${colorScheme[0]}, ${colorScheme[1]}, ${colorScheme[2]})`;
+                    petal.style.background = gradient;
+                    
+                    bloom.appendChild(petal);
+                }
+                
+                // Create center
+                const center = document.createElement('div');
+                center.className = 'center';
+                bloom.appendChild(center);
+                
+                // Assemble flower
+                stem.appendChild(leafLeft);
+                stem.appendChild(leafRight);
+                stem.appendChild(bloom);
+                container.appendChild(stem);
+                garden.appendChild(container);
+            }
+
+            function createFirefly() {
+                const firefly = document.createElement('div');
+                firefly.className = 'firefly';
+                
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const duration = 5 + Math.random() * 10;
+                const delay = Math.random() * 5;
+                
+                firefly.style.left = `${x}px`;
+                firefly.style.top = `${y}px`;
+                firefly.style.animationDuration = `${duration}s`;
+                firefly.style.animationDelay = `${delay}s`;
+                
+                garden.appendChild(firefly);
+                
+                // Remove and recreate firefly after animation
+                setTimeout(() => {
+                    if (firefly.parentNode) {
+                        firefly.remove();
+                        createFirefly();
+                    }
+                }, (duration + delay) * 1000);
+            }
+
+            // Add interactive mouse effect
+            garden.addEventListener('mousemove', (e) => {
+                const flowers = document.querySelectorAll('.flower-container');
+                flowers.forEach(flower => {
+                    const rect = flower.getBoundingClientRect();
+                    const flowerX = rect.left + rect.width / 2;
+                    const flowerY = rect.top + rect.height / 2;
+                    
+                    const distance = Math.sqrt(
+                        Math.pow(e.clientX - flowerX, 2) + 
+                        Math.pow(e.clientY - flowerY, 2)
+                    );
+                    
+                    if (distance < 100) {
+                        const angle = Math.atan2(flowerY - e.clientY, flowerX - e.clientX);
+                        const force = (100 - distance) / 100;
+                        flower.style.transform = `rotate(${Math.sin(angle) * force * 10}deg)`;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
